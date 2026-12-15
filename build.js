@@ -667,6 +667,18 @@ async function main() {
   if (withPages) {
     fs.writeFileSync(path.join(outDir, "index.html"), buildPagesIndex(), "utf-8");
     console.log("✔  Pages index written to output/index.html");
+    // Search engines: where the pages are (SITE_URL overrides the address for a preview build).
+    const site = (process.env.SITE_URL || "https://resume.mgopee.page").replace(/\/$/, "");
+    const urls = ["/", "/resume.pdf"];
+    fs.writeFileSync(
+      path.join(outDir, "sitemap.xml"),
+      '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        urls.map((u) => `  <url><loc>${site}${u}</loc></url>`).join("\n") +
+        "\n</urlset>\n",
+      "utf-8"
+    );
+    fs.writeFileSync(path.join(outDir, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`, "utf-8");
+    console.log("✔  sitemap.xml and robots.txt written to output/");
   }
 }
 
