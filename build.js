@@ -678,7 +678,18 @@ async function main() {
       "utf-8"
     );
     fs.writeFileSync(path.join(outDir, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`, "utf-8");
-    console.log("✔  sitemap.xml and robots.txt written to output/");
+    const headers = [
+      "/*",
+      "  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
+      "  X-Frame-Options: DENY",
+      "  X-Content-Type-Options: nosniff",
+      "  Referrer-Policy: strict-origin-when-cross-origin",
+      "  Permissions-Policy: camera=(), microphone=(), geolocation=()",
+      "  Strict-Transport-Security: max-age=31536000; includeSubDomains",
+      "",
+    ].join("\n");
+    fs.writeFileSync(path.join(outDir, "_headers"), headers, "utf-8");
+    console.log("✔  sitemap.xml, robots.txt, and _headers written to output/");
   }
 }
 
