@@ -680,11 +680,14 @@ async function main() {
     fs.writeFileSync(path.join(outDir, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`, "utf-8");
     const headers = [
       "/*",
+      "  ! Access-Control-Allow-Origin",
       "  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
       "  X-Frame-Options: DENY",
       "  X-Content-Type-Options: nosniff",
       "  Referrer-Policy: strict-origin-when-cross-origin",
       "  Permissions-Policy: camera=(), microphone=(), geolocation=()",
+      "  Cross-Origin-Opener-Policy: same-origin",
+      "  Cross-Origin-Resource-Policy: same-origin",
       "  Strict-Transport-Security: max-age=31536000; includeSubDomains",
       "",
     ].join("\n");
